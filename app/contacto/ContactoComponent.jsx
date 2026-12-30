@@ -42,7 +42,7 @@ const offices = [
 
 const flags = [
   { country: 'CL', image: banderaChile, label: 'Bandera de Chile' },
-  { country: 'PE', image: banderaPeru, label: 'Bandera de Peru' },
+  { country: 'PE', image: banderaPeru, label: 'Bandera de Perú' },
   { country: 'MX', image: banderaMexico, label: 'Bandera de México' },
 ];
 
@@ -50,7 +50,6 @@ const ContactoComponent = () => {
   const t = useT();
   const { lang, region, regionReady } = useLang();
   const visibleOffices = offices.filter(office => !region || office.region === region);
-  const visibleFlags = flags.filter(flag => !region || region === 'LATAM' || flag.country === region);
   const showForm = lang === 'en' || region === 'MX' || region === 'LATAM';
   const columns = region === 'CL' ? 'lg:grid-cols-3' : region === 'MX' ? '' : 'lg:grid-cols-4';
   const mapRatio = region === 'MX'
@@ -123,7 +122,7 @@ const ContactoComponent = () => {
         )}
 
         {visibleOffices.length > 0 && (
-          <section className="relative mx-auto max-w-6xl text-center text-white">
+          <section className="relative mx-auto max-w-6xl pb-40 text-center text-white">
             <div className="mt-36 xl:mx-0 mx-4">
               <h3 data-aos-once="true" data-aos="fade" className="text-3xl lg:text-4xl font-bold font-RobotoCondensed">{t('Encuéntranos')}</h3>
               <div data-aos-once="true" data-aos="fade" className={`grid grid-cols-1 ${columns} gap-5 mt-12 px-2 md:px-3 lg:px-5 bg-white bg-opacity-70 rounded-md`}>
@@ -146,13 +145,15 @@ const ContactoComponent = () => {
           </section>
         )}
 
-        <section className="relative mx-auto max-w-5xl pb-48 text-center text-white">
-          <div data-aos-once="true" data-aos="fade" className="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mt-28 mx-auto px-8">
-            {visibleFlags.map(flag => (
-              <img key={flag.country} src={flag.image.src} alt={t(flag.label)} className="only:col-start-2 w-full aspect-[11.45/7.63] opacity-70" />
-            ))}
-          </div>
-        </section>
+        {region === 'LATAM' && (
+          <section className="relative mx-auto max-w-5xl pb-48 text-center text-white">
+            <div data-aos-once="true" data-aos="fade" className="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mt-28 mx-auto px-8">
+              {flags.map(flag => (
+                <img key={flag.country} src={flag.image.src} alt={t(flag.label)} className="w-full aspect-[11.45/7.63] opacity-70" />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className={`relative z-30 -translate-y-20`}> {/*  style={{ filter: 'drop-shadow(0 1rem 0.2rem rgb(0,0,0,0.2))' }} */}
           <div className={`transition-all ease-in-out duration-300 w-full h-48 bg-gray-800 [clip-path:_polygon(0_0,_100%_40%,_100%_100%,_0_60%)] `} />
