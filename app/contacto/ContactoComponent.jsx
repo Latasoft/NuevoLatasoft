@@ -49,6 +49,9 @@ const flags = [
 const ContactoComponent = () => {
   const t = useT();
   const { lang, region, regionReady } = useLang();
+  const instagramUrl = region === 'MX'
+    ? 'https://www.instagram.com/latasoftmx?dmpr=bmh4dHJjbjIzNnBs'
+    : 'https://share.google/oRO8qJOO0qmlbHQ7h';
   const visibleOffices = offices.filter(office => !region || office.region === region);
   const showForm = lang === 'en' || region === 'MX' || region === 'LATAM';
   const columns = region === 'CL' ? 'lg:grid-cols-3' : region === 'MX' ? '' : 'lg:grid-cols-4';
@@ -102,7 +105,7 @@ const ContactoComponent = () => {
                 </Link>
               </div>
               <div className={``}>
-                <Link href='https://share.google/oRO8qJOO0qmlbHQ7h'>
+                <Link href={instagramUrl}>
                   <img src={instagramIcon.src} alt="Instagram" className={`w-auto h-16`} />
                 </Link>
               </div>
