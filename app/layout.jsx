@@ -2,6 +2,7 @@ import '../styles/globals.css';
 import { Footer } from '../components/footer';
 import AOSInitializer from 'components/AOSInitializer';
 import { LanguageProvider } from 'components/LanguageContext';
+import { RegionBanner } from 'components/RegionSelector';
 
 export const metadata = {
     title: {
@@ -45,6 +46,7 @@ const RootLayout = ({ children }) => {
                     <AOSInitializer />
                     {children}
                     <Footer />
+                    <RegionBanner />
                 </LanguageProvider>
             </body>
         </html>

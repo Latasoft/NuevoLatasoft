@@ -73,15 +73,15 @@ const Page = () => {
 
         <section className={`relative w-full z-30  [filter:_drop-shadow(0_1rem_0.2rem_rgb(0,0,0,0.2))]`}>
 
-          <div className={`relative flex flex-col items-center justify-center h-48 bg-gray-800 [clip-path:_polygon(0_0,100%_0,100%_100%,0_calc(100%_-_2.62rem))] `}>
+          <div className={`relative flex flex-col items-center justify-center h-48 pt-8 lg:pt-0 bg-gray-800 [clip-path:_polygon(0_0,100%_0,100%_100%,0_calc(100%_-_2.62rem))] `}>
             {/* Botones de idioma (el Inicio no tiene menú arriba) */}
-            <div className={`absolute top-4 right-4 z-10`}>
+            <div className={`absolute top-1 right-2 lg:top-4 lg:right-4 z-10`}>
               <LanguageSwitcher />
             </div>
             <h1 data-aos-once="true" data-aos='fade' className={` relative block text-center w-full transition-all ease-in-out duration-200 `}>
               <span className={` block whitespace-nowrap font-Rubik text-5xl lg:text-7xl font-extrabold uppercase text-[rgb(255,255,0)] `}>Latasoft</span>
               <span className={` hidden `}> | </span>
-              <span className={` block whitespace-nowrap mt-0 mb-8 text-white font-RobotoCondensed text-lg md:text-2xl text-opacity-70 `}>{t('Desarrollo Web y Móvil')}</span>
+              <span className={` block mt-0 mb-8 text-white font-RobotoCondensed text-lg md:text-2xl text-opacity-70 `}>{t('Desarrollo Web y Móvil')}</span>
             </h1>
           </div>
       
@@ -98,9 +98,9 @@ const Page = () => {
             <div className={`flex flex-col justify-center items-center text-center text-white px-2 md:px-8 `}>
 
               <div data-aos-once="true" data-aos='zoom-out' className={` max-w-3xl mx-auto pt-36 font-RobotoCondensed font-light text-center mt-5 w-full mb-0 text-lg sm:text-xl md:text-3xl lg:text-4xl text-black `} >
-                <p className={` opacity-60 leading-relaxed tracking-tight`}>
-                  <span className={` block whitespace-nowrap `}>{t('Diseño web, apps y automatización inteligente para hacer')}</span>
-                  <span className={` block whitespace-nowrap `}>{t('crecer tu negocio.')}</span>
+                <p className="opacity-60 leading-relaxed tracking-tight text-balance">
+                  {t('Diseño web, apps y automatización inteligente para hacer')}{' '}
+                  <span className="sm:block">{t('crecer tu negocio.')}</span>
                 </p>
                 <div data-aos-once="true" data-aos='flip-left'><hr className={`border-none  mt-5 block mx-auto bg-black bg-opacity-40 w-5 md:w-10 h-1 md:h-2 `} /></div>
                 <p className={` mt-5 text-[#402994] leading-relaxed  `} >
@@ -122,7 +122,7 @@ const Page = () => {
                     { href: '/contacto', label: 'Contacto' }
                   ].map((link, index, array) => (
                     <span key={link.href}>
-                      <a className={` cursor-pointer py-2 md:py-0 block md:inline-block border-b-2 border-transparent hover:border-solid hover:border-b-2 hover:border-black transition-transform ease-in-out duration-300 `} href={link.href}>{t(link.label)}</a>
+                      <Link className={` cursor-pointer py-2 md:py-0 block md:inline-block border-b-2 border-transparent hover:border-solid hover:border-b-2 hover:border-black transition-transform ease-in-out duration-300 `} href={link.href}>{t(link.label)}</Link>
                       {index < array.length - 1 && (
                         <span className="hidden md:inline mx-5">•</span>
                       )}

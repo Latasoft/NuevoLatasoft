@@ -1,0 +1,194 @@
+.banner {
+  position: fixed;
+  margin: auto;
+  width: min(52rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  color: white;
+  background: #211750;
+  box-shadow: 0 24px 85px #100a344d, 0 5px 18px #100a3433;
+  overscroll-behavior: contain;
+}
+
+.banner::backdrop {
+  background: rgb(9 11 35 / 56%);
+  backdrop-filter: blur(5px);
+}
+
+:global(html):has(.banner[open]) {
+  overflow: hidden;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2.5rem;
+  background: radial-gradient(ellipse at 73% 12%, #7858f1 0, transparent 55%),
+    linear-gradient(120deg, #211949, #43239d 75%, #5021a6);
+  font-family: Rubik, sans-serif;
+}
+
+.globe {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  width: 51%;
+  right: 1%;
+  top: -.5rem;
+  mask-image: linear-gradient(black 74%, transparent 97%);
+}
+
+.intro {
+  max-width: 52%;
+}
+
+.brand {
+  font-size: 1.075rem;
+  font-weight: 800;
+  color: #ffff00;
+  letter-spacing: .035em;
+}
+
+.intro h2 {
+  font-size: clamp(2rem, 4.8vw, 2.95rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 1rem 0;
+}
+
+.intro p {
+  max-width: 22rem;
+  font: 400 1.075rem/1.5 Roboto, sans-serif;
+  color: #e7e5fc;
+  text-wrap: pretty;
+}
+
+.options {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: .875rem;
+}
+
+.choice, .trigger, .close {
+  display: flex;
+  align-items: center;
+  transition: background-color .18s, box-shadow .18s;
+}
+
+.choice {
+  min-height: 4.5rem;
+  padding: .875rem 1.125rem;
+  gap: .875rem;
+  line-height: 1.2;
+  text-align: left;
+  font-size: 1.075rem;
+  font-weight: 500;
+  border-radius: .875rem;
+  background: white;
+  color: #201a3a;
+  box-shadow: 0 3px 6px #1f10462b;
+}
+
+.choice > :last-child {
+  margin-left: auto;
+  flex: none;
+  color: #633ed4;
+}
+
+.choice:hover, .choice[aria-pressed=true] {
+  background: #f2efff;
+  box-shadow: inset 0 0 0 2px #c8bcff;
+}
+
+.flag {
+  width: 2.25rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: .25rem;
+  box-shadow: 0 0 0 1px #1514371f;
+  flex: none;
+}
+
+.americas {
+  width: 1.875rem;
+  height: 1.875rem;
+  background: #94f8bd;
+  color: #315ac8;
+  border-radius: 50%;
+  flex: none;
+}
+
+.close {
+  position: absolute;
+  right: .875rem;
+  top: .875rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff14;
+}
+
+.trigger {
+  color: white;
+  font: 500 .9rem Roboto, sans-serif;
+  gap: .4rem;
+  min-height: 2.375rem;
+  padding: .375rem .5rem;
+  border-radius: .5rem;
+}
+
+.trigger .flag {
+  width: 1.375rem;
+  border-radius: .125rem;
+}
+
+.trigger .americas {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.close:hover, .trigger:hover {
+  background: #ffffff29;
+}
+
+.choice:focus-visible, .trigger:focus-visible, .close:focus-visible {
+  outline: 3px solid #ffff00;
+  outline-offset: 3px;
+}
+
+@media (max-width: 50rem) {
+  .panel { padding: 2rem 1.5rem; }
+  .options { gap: .625rem; }
+  .choice { padding: .75rem; gap: .625rem; font-size: 1rem; }
+  .globe { right: 0; top: 0; }
+}
+
+@media (max-width: 40rem) {
+  .banner { border-radius: 1.125rem; }
+  .panel { padding: 1.5rem 1.25rem 1.25rem; }
+  .intro { max-width: 100%; }
+  .intro h2 { font-size: clamp(1.65rem, 7.5vw, 2.1rem); max-width: 72%; margin: 1.875rem 0 1rem; }
+  .intro p { font-size: 1rem; max-width: 100%; }
+  .brand { font-size: .95rem; }
+  .globe { width: 54%; max-width: 12rem; top: 1.75rem; right: -12%; }
+  .options { grid-template-columns: 1fr; margin-top: 1.25rem; }
+  .choice { padding: .75rem 1rem; gap: .875rem; min-height: 3.625rem; }
+  .choice .flag { width: 1.875rem; }
+  .close { top: .375rem; right: .375rem; background: transparent; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner[open] { animation: arrival .22s ease-out; }
+  @keyframes arrival {
+    from { opacity: 0; transform: translateY(.5rem); }
+    to { opacity: 1; transform: none; }
+  }
+}

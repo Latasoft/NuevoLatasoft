@@ -31,19 +31,19 @@ const NavigationBar = () => {
         className="
           [clip-path:_polygon(0_0,100%_0,100%_100%,0_calc(100%_-_1.38rem))]
           bg-black
-          px-6
-          py-4
+          px-3 sm:px-6
+          pt-3 pb-5
         "
       >
         <div className="max-w-5xl mx-auto flex items-center justify-between">
 
           {/* Logo */}
-          <h1 className="uppercase text-yellow-400 text-2xl md:text-3xl font-extrabold font-Rubik">
+          <h1 className="uppercase text-yellow-400 text-lg min-[375px]:text-2xl md:text-3xl font-extrabold font-Rubik">
             Latasoft
           </h1>
 
           {/* Menú escritorio */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-6">
             {navItems.map((item, index) => (
               <li
                 key={index}
@@ -57,19 +57,15 @@ const NavigationBar = () => {
                 </Link>
               </li>
             ))}
-            {/* Botones de idioma (escritorio) */}
-            <li>
-              <LanguageSwitcher />
-            </li>
           </ul>
 
-          {/* Celular: botones de idioma + botón hamburguesa */}
-          <div className="md:hidden flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <LanguageSwitcher />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-yellow-400"
-              aria-label={t('Abrir menú')}
+              className="lg:hidden text-yellow-400"
+              aria-expanded={isOpen}
+              aria-label={isOpen ? t('Cerrar menú') : t('Abrir menú')}
             >
               {isOpen ? <X size={32} /> : <Menu size={32} />}
             </button>
@@ -79,14 +75,14 @@ const NavigationBar = () => {
         {/* Menú móvil */}
         <div
           className={`
-            md:hidden
+            lg:hidden
             overflow-hidden
             transition-all
             duration-300
             ${isOpen ? 'max-h-96 mt-4' : 'max-h-0'}
           `}
         >
-          <ul className="flex flex-col gap-2 pb-2">
+          <ul className={`${isOpen ? 'flex' : 'hidden'} flex-col gap-2 pb-2`}>
             {navItems.map((item, index) => (
               <li key={index}>
                 <Link
