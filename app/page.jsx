@@ -11,17 +11,18 @@ import icono7 from 'public/images/integraciones.png';
 import { ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import LanguageSwitcher from 'components/LanguageSwitcher';
-import { useT } from 'components/LanguageContext';
+import { useLang, useT } from 'components/LanguageContext';
 
 const Page = () => {
   const t = useT();
+  const { region } = useLang();
 
   const porquenosotros = [
     { icono: icono1, titulo: 'Soporte Web Mensual' },
     { icono: icono2, titulo: 'Desarrollo de aplicaciones móviles' },
     { icono: icono3, titulo: 'Diseño de páginas web' },
     { icono: icono6, titulo: 'E-commerce' },
-    { icono: icono7, titulo: 'Integraciones' },
+    ...(region === 'MX' ? [] : [{ icono: icono7, titulo: 'Integraciones' }]),
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -186,7 +187,7 @@ const Page = () => {
               {porquenosotros.map((item, index) => (
                 <div
                   key={index}
-                  className="p-4 w-full md:w-[30%]"
+                  className={region === 'MX' ? 'p-4 w-full md:w-[40%]' : 'p-4 w-full md:w-[30%]'}
                   data-aos-once="true"
                   data-aos="fade"
                 >

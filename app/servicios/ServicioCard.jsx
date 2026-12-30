@@ -1,11 +1,10 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { useLang, useT } from 'components/LanguageContext';
+import { useT } from 'components/LanguageContext';
 
-const ServicioCard = ({ id, index, titulo, precio, cuotas, cotizar, descripcion, imagen, fondocolor, fondoCart }) => {
+const ServicioCard = ({ id, index, titulo, precio, cuotas, descripcion, imagen, fondocolor, fondoCart }) => {
     const [isDescriptionVisible, setIsDescriptionVisible] = useState(false);
     const t = useT();
-    const { lang } = useLang();
     const descriptionRef = useRef(null);
 
     const toggleDescriptionVisibility = () => {
@@ -60,15 +59,11 @@ const ServicioCard = ({ id, index, titulo, precio, cuotas, cotizar, descripcion,
                 </p>
             );
         } else {
-            const whatsapp = 'https://wa.me/56932555677';
-            const mensaje = lang === 'en'
-                ? `Hello, I would like a quote in MXN for ${titulo}.`
-                : `Hola, me gustaría solicitar una cotización en MXN para ${titulo}.`;
             return (
                 <p className={`block mt-7`}>
                     <a className={`block font-semibold text-base md:text-lg text-center py-1 bg-[#6a4bd0] hover:bg-[#613DD2] border-solid border-2 border-[#613DD2] rounded-full text-white text-opacity-70 hover:text-opacity-100 hover:shadow-md hover:shadow-[rgba(0,0,0,0.4)] transition-all ease-in-out duration-300 `}
-                        href={cotizar ? `${whatsapp}?text=${encodeURIComponent(mensaje)}` : whatsapp}>
-                        {cotizar ? (lang === 'en' ? 'Request a quote' : 'Solicitar cotización') : t('Contactar')}
+                        href="https://wa.me/56932555677">
+                        {t('Contactar')}
                     </a>
                 </p>
             );

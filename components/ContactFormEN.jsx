@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLang, useT } from 'components/LanguageContext';
+import { serviciosPara } from 'app/servicios/catalogo';
 
 // Los mensajes se envían con Web3Forms (cuenta latasoftweb@gmail.com).
 // El access key es público: Web3Forms lo diseñó para ir en el código de la página.
@@ -24,21 +25,6 @@ const latamCountries = [
   'HT', 'HN', 'NI', 'PA', 'PY', 'PE', 'PR', 'DO', 'SR', 'UY', 'VE',
 ];
 
-const services = [
-  'Web Care Lite',
-  'Integraciones',
-  'Web Care Pro',
-  'Sistema Comercial Inteligente',
-  'Diagnóstico Comercial Inteligente',
-  'Sistema de Captación Digital',
-  'Web Corporativa Pro',
-  'Web Gestionable',
-  'Tienda Online Inicial',
-  'Ecommerce Growth',
-  'App MVP',
-  'App Móvil Android/iOS',
-];
-
 const budgets = ['$100 - $500', '$500 - $1K', '$1K - $2K', '$2K - $3K', '$3K - $5K', '+$5K', '+$10K'];
 
 const inputClass =
@@ -50,6 +36,7 @@ const ContactFormEN = () => {
   const t = useT();
   const [status, setStatus] = useState('idle');
   const english = lang === 'en';
+  const services = serviciosPara(region ?? 'LATAM');
   const localCountry = region === 'MX' ? t('México') : region === 'CL' ? 'Chile' : null;
   const currency = { CL: 'CLP', MX: 'MXN' }[region] ?? 'USD';
   const countryNames = region === 'LATAM' ? new Intl.DisplayNames(lang, { type: 'region' }) : null;
@@ -172,10 +159,10 @@ const ContactFormEN = () => {
       <fieldset className="md:col-span-2">
         <legend className={labelClass}>{english ? 'Service you need' : 'Servicio que necesitas'} *</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 mt-1">
-          {services.map((s, i) => (
-            <label key={s} htmlFor={`cf-service-${i}`} className="flex items-center gap-3 text-gray-800 cursor-pointer">
-              <input id={`cf-service-${i}`} type="checkbox" name="service" value={t(s)} className="h-5 w-5 accent-[#5F3ED9]" />
-              <span>{t(s)}</span>
+          {services.map(({ titulo }, i) => (
+            <label key={titulo} htmlFor={`cf-service-${i}`} className="flex items-center gap-3 text-gray-800 cursor-pointer">
+              <input id={`cf-service-${i}`} type="checkbox" name="service" value={t(titulo)} className="h-5 w-5 accent-[#5F3ED9]" />
+              <span>{t(titulo)}</span>
             </label>
           ))}
         </div>
