@@ -3,6 +3,7 @@
 // Botones 🇪🇸 ES / 🇬🇧 EN para cambiar el idioma.
 // Las banderas son SVG porque Windows no muestra los emojis de banderas.
 import { useLang } from 'components/LanguageContext';
+import { RegionButton } from './RegionSelector';
 
 const FlagES = () => (
   <svg viewBox="0 0 750 500" className="w-5 h-auto rounded-sm" aria-hidden="true">
@@ -34,14 +35,18 @@ const LanguageSwitcher = () => {
     }`;
 
   return (
-    <div className="flex items-center gap-1" role="group" aria-label={lang === 'en' ? 'Change language' : 'Cambiar idioma'}>
-      <button type="button" onClick={() => setLang('es')} className={buttonClass(lang === 'es')} aria-pressed={lang === 'es'}>
-        <FlagES /> ES
-      </button>
-      <span className="text-white opacity-50">/</span>
-      <button type="button" onClick={() => setLang('en')} className={buttonClass(lang === 'en')} aria-pressed={lang === 'en'}>
-        <FlagGB /> EN
-      </button>
+    <div className="flex items-center gap-1 sm:gap-2">
+      <RegionButton />
+      <span className="h-4 w-px bg-white/30" aria-hidden="true" />
+      <div className="flex items-center sm:gap-1 max-[399px]:[&_svg]:hidden" role="group" aria-label={lang === 'en' ? 'Change language' : 'Cambiar idioma'}>
+        <button type="button" onClick={() => setLang('es')} className={buttonClass(lang === 'es')} aria-pressed={lang === 'es'}>
+          <FlagES /> ES
+        </button>
+        <span className="text-white opacity-50">/</span>
+        <button type="button" onClick={() => setLang('en')} className={buttonClass(lang === 'en')} aria-pressed={lang === 'en'}>
+          <FlagGB /> EN
+        </button>
+      </div>
     </div>
   );
 };

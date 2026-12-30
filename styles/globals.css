@@ -11,3 +11,14 @@
 html {
     font-size: 16px;
 }
+
+/* La exportación estática no conoce la región guardada en la pestaña. */
+@media (scripting: enabled) {
+    [data-region-pending] {
+        animation: wait-for-region 2s step-end;
+    }
+    @keyframes wait-for-region {
+        from { visibility: hidden; }
+        to { visibility: visible; }
+    }
+}
